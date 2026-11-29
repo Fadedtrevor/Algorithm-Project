@@ -1,64 +1,58 @@
-#include <iostream>
 #include <chrono>
+#include <iostream>
 
 using namespace std;
 
+int main() {
 
-int main(){
+  int totalVal;
+  cout << "Input Val: ";
+  cin >> totalVal;
+  cout << endl;
+  chrono::steady_clock::time_point begin = chrono::steady_clock::now();
 
-    int totalVal;
-    cout << "Input Val: ";
-    cin >> totalVal;
-    cout << endl;
-    chrono::steady_clock::time_point begin = chrono::steady_clock::now();
+  int coins[6];
 
-    int coins[6];
+  for (int i = 0; i < 6; i++) {
+    coins[i] = 0;
+  }
 
-    for (int i = 0; i < 6; i++){
-        coins[i] = 0;
+  int ogVal = totalVal;
+
+  while (totalVal > 0) {
+    if (totalVal >= 100) {
+      totalVal -= 100;
+      coins[0] += 1;
+    } else if (totalVal >= 50) {
+      totalVal -= 50;
+      coins[1] += 1;
+    } else if (totalVal >= 25) {
+      totalVal -= 25;
+      coins[2] += 1;
+    } else if (totalVal >= 10) {
+      totalVal -= 10;
+      coins[3] += 1;
+    } else if (totalVal >= 5) {
+      totalVal -= 5;
+      coins[4] += 1;
+    } else {
+      totalVal -= 1;
+      coins[5] += 1;
     }
+  }
+  cout << "Total Value: $" << ogVal / 100.0 << endl;
 
-    
- 
-    int ogVal = totalVal;
+  cout << "Coins: " << endl;
+  cout << "   " << coins[0] << " Full-Dollar(s)" << endl;
+  cout << "   " << coins[1] << " Half-Dollar(s)" << endl;
+  cout << "   " << coins[2] << " Quarter(s)" << endl;
+  cout << "   " << coins[3] << " Dime(s)" << endl;
+  cout << "   " << coins[4] << " Nickel(s)" << endl;
+  cout << "   " << coins[5] << " Penny/Pennies" << endl;
 
-    while (totalVal > 0){
-        if (totalVal >= 100){
-            totalVal -= 100;
-            coins[0] += 1;
-        }
-        else if (totalVal >= 50){
-            totalVal -= 50;
-            coins[1] += 1;
-        }
-        else if (totalVal >= 25){
-            totalVal -= 25;
-            coins[2] += 1;
-        }
-        else if (totalVal >= 10){
-            totalVal -= 10;
-            coins[3] += 1;
-        }
-        else if (totalVal >= 5){
-            totalVal -= 5;
-            coins[4] += 1;
-        }
-        else {
-            totalVal -= 1;
-            coins[5] += 1;
-        }
-    }
-    cout << "Total Value: $" << ogVal / 100.0 << endl;
+  chrono::steady_clock::time_point end = chrono::steady_clock::now();
 
-    cout << "Coins: " << endl;
-    cout << "   " << coins[0] << " Full-Dollar(s)" << endl;
-    cout << "   " << coins[1] << " Half-Dollar(s)" << endl;
-    cout << "   " << coins[2] << " Quarter(s)" << endl;
-    cout << "   " << coins[3] << " Dime(s)" << endl;
-    cout << "   " << coins[4] << " Nickel(s)" << endl;
-    cout << "   " << coins[5] << " Penny/Pennies" << endl;
-
-    chrono::steady_clock::time_point end = chrono::steady_clock::now();
-
-    cout << "Time difference = " << std::chrono::duration_cast<chrono::microseconds>(end - begin).count() << " microsec" << endl;
+  cout << "Time difference = "
+       << std::chrono::duration_cast<chrono::microseconds>(end - begin).count()
+       << " microsec" << endl;
 }
