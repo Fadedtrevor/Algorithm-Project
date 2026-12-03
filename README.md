@@ -2,9 +2,7 @@
 Coin Change problem is finding the most optimal way to purchase an item using coins. It uses all coins, including .50 cent and a dollar coin. The input will be in US currency, and it can be any amount you want. The output will give you the optimal number of coins to reach that certain value. For an optimal solution, it will be the least number of coins and how fast the algorithm solves the problem.
 
 # Team Members
-Brute Force – Trevor Cogan​
-Genetic Algorithm – Ethan Weller​
-Greedy Algorithm – William Moss
+Brute Force – Trevor Cogan​, Genetic Algorithm – Ethan Weller​, Greedy Algorithm – William Moss
 ​
 # Algorithms
 Brute Force - Solves the problem by checking every possibility. The algorithm created for this repository uses a bottom-up approach to solve it.
